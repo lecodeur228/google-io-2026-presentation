@@ -278,6 +278,22 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
   .deck-slide{display:flex!important;position:relative!important;page-break-after:always;break-after:page;min-height:100vh;opacity:1!important;pointer-events:auto!important}
 }
 
+
+/* Mode export (captures PDF / PowerPoint) */
+html.export-mode #hint,
+html.export-mode .h-14,
+html.export-mode .download-row{display:none!important}
+html.export-mode,html.export-mode body{background:#0a0c10!important;overflow:hidden!important}
+html.export-mode .h-screen{height:100vh!important;max-height:100vh!important}
+html.export-mode #stage{height:100vh!important;width:100vw!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;padding:0!important}
+html.export-mode #deck.deck{
+  transform:none!important;
+  width:1280px!important;
+  height:720px!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+
 </style>
 </head>
 <body class="bg-black">
@@ -978,6 +994,11 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 </div>
 
 <script>(function () {
+
+  if (/[?&]export=1(?:&|$)/.test(location.search)) {
+    document.documentElement.classList.add("export-mode");
+  }
+
   var slides = Array.prototype.slice.call(document.querySelectorAll(".deck-slide"));
   var total = slides.length;
   var deck = document.getElementById("deck");
@@ -1108,6 +1129,10 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
   });
 
   function applyScale() {
+    if (document.documentElement.classList.contains("export-mode")) {
+      deck.style.transform = "none";
+      return;
+    }
     if (window.matchMedia("(max-width: 860px)").matches) {
       deck.style.transform = "none";
       return;
