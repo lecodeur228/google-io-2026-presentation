@@ -259,6 +259,25 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 .chip.solid.red{background-color:#EA4335}
 .deck-slide>.relative,.deck-slide>.flex-1,.deck-slide>.h1,.deck-slide>.lead,.deck-slide>.prompt,.deck-slide>.callout,.deck-slide>.chip{position:relative;z-index:1}
 .section-chip{width:fit-content;margin-bottom:1rem;position:relative;z-index:1}
+
+.download-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.35rem}
+.download-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.12);background:rgba(20,26,43,.95);color:#e8eaed;transition:background .15s,border-color .15s,color .15s}
+.download-btn:hover{border-color:rgba(251,188,5,.55);color:#FBBC05;background:rgba(27,35,56,.95)}
+.download-btn.pdf{border-color:rgba(234,67,53,.35)}
+.download-btn.pptx{border-color:rgba(66,133,244,.35)}
+.ctrl-dl{position:relative}
+.ctrl-dl-menu{display:none;position:absolute;bottom:calc(100% + 8px);right:0;min-width:180px;padding:8px;border-radius:12px;background:#12161f;border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 32px rgba(0,0,0,.45);z-index:40}
+.ctrl-dl.open .ctrl-dl-menu{display:block}
+.ctrl-dl-menu a{display:block;padding:10px 12px;border-radius:8px;color:#e8eaed;text-decoration:none;font-size:12.5px;font-weight:600}
+.ctrl-dl-menu a:hover{background:rgba(251,188,5,.12);color:#FBBC05}
+@media print{
+  body{background:#0B0E13!important}
+  .h-14, #hint, .ctrl-dl{display:none!important}
+  #stage{display:block!important;overflow:visible!important;height:auto!important}
+  #deck{transform:none!important;width:100%!important;height:auto!important}
+  .deck-slide{display:flex!important;position:relative!important;page-break-after:always;break-after:page;min-height:100vh;opacity:1!important;pointer-events:auto!important}
+}
+
 </style>
 </head>
 <body class="bg-black">
@@ -285,6 +304,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-7.58 7-12.5A7 7 0 0 0 5 9.5C5 14.42 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.3" fill="currentColor"/></symbol>
 <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z" fill="currentColor"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" fill="currentColor"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs>
 </svg>
 
@@ -294,7 +314,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 1 — BIENVENUE -->
       <section class="deck-slide active" data-label="Bienvenue">
-        <div class="slide-num"><b>1</b> / 18</div>
+        <div class="slide-num"><b>1</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos slide-topbar--hero">
           <div class="flex items-center gap-4 min-w-0">
@@ -309,6 +329,10 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
             <h1 class="h1" style="font-size:40px;margin-bottom:0.85rem">Bienvenue</h1>
             <p class="lead mb-0" style="max-width:32rem;font-size:18px">Scannez le QR code pour suivre sur votre téléphone — et revoir la présentation plus tard.</p>
             <p class="text-mut text-[14px]" style="margin-top:1.25rem">Google I/O Extended · Lomé · Djanta Tech Hub</p>
+            <div class="download-row">
+              <a class="download-btn pdf" href="presentation.pdf" download="Google-IO-2026-presentation.pdf">Télécharger PDF</a>
+              <a class="download-btn pptx" href="presentation.pptx" download="Google-IO-2026-presentation.pptx">Télécharger PowerPoint</a>
+            </div>
           </div>
           <div class="qr-panel">
             <img src="images/qr-presentation.png" alt="QR code vers la présentation">
@@ -319,7 +343,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 1 — TITRE -->
       <section class="deck-slide" data-label="Titre">
-        <div class="slide-num"><b>2</b> / 18</div>
+        <div class="slide-num"><b>2</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos slide-topbar--hero">
           <div class="flex items-center gap-4 min-w-0">
@@ -351,7 +375,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 2 — ACCROCHE -->
       <section class="deck-slide" data-label="Le constat">
-        <div class="slide-num"><b>3</b> / 18</div>
+        <div class="slide-num"><b>3</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -381,7 +405,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 3 — INTRODUCTION -->
       <section class="deck-slide" data-label="Le plan">
-        <div class="slide-num"><b>4</b> / 18</div>
+        <div class="slide-num"><b>4</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -407,7 +431,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 4 — CPU -->
       <section class="deck-slide" data-label="Le CPU">
-        <div class="slide-num"><b>5</b> / 18</div>
+        <div class="slide-num"><b>5</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -438,7 +462,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 5 — GPU -->
       <section class="deck-slide" data-label="Le GPU">
-        <div class="slide-num"><b>6</b> / 18</div>
+        <div class="slide-num"><b>6</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -469,7 +493,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 6 — NPU -->
       <section class="deck-slide" data-label="Le NPU">
-        <div class="slide-num"><b>7</b> / 18</div>
+        <div class="slide-num"><b>7</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -500,7 +524,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 7 — MEMOIRE -->
       <section class="deck-slide" data-label="La mémoire">
-        <div class="slide-num"><b>8</b> / 18</div>
+        <div class="slide-num"><b>8</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -531,7 +555,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 8 — TABLEAU -->
       <section class="deck-slide" data-label="Synthèse">
-        <div class="slide-num"><b>9</b> / 18</div>
+        <div class="slide-num"><b>9</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -572,7 +596,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 9 — LOCAL VS CLOUD -->
       <section class="deck-slide" data-label="Local vs cloud">
-        <div class="slide-num"><b>10</b> / 18</div>
+        <div class="slide-num"><b>10</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -610,7 +634,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
       
       <!-- CONNEXION -->
       <section class="deck-slide" data-label="Connexion">
-        <div class="slide-num"><b>11</b> / 18</div>
+        <div class="slide-num"><b>11</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -640,7 +664,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
 <!-- 10 — FAMILLE GOOGLE -->
       <section class="deck-slide" data-label="Écosystème Google">
-        <div class="slide-num"><b>12</b> / 18</div>
+        <div class="slide-num"><b>12</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -671,7 +695,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 11 — OLLAMA -->
       <section class="deck-slide" data-label="Ollama">
-        <div class="slide-num"><b>13</b> / 18</div>
+        <div class="slide-num"><b>13</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -702,7 +726,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 12 — TESTER -->
       <section class="deck-slide" data-label="Pratique">
-        <div class="slide-num"><b>14</b> / 18</div>
+        <div class="slide-num"><b>14</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -734,9 +758,101 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
         <p class="callout cta">Ce que vous observez vient directement du CPU, du GPU, du NPU et de la mémoire.</p>
       </section>
 
-      <!-- 13 — CHOIX -->
+
+      <!-- DEV — MACHINE -->
+      <section class="deck-slide" data-label="Quelle machine">
+        <div class="slide-num"><b>15</b> / 21</div>
+        <div class="slide-blob"></div>
+        <div class="slide-topbar slide-topbar--logos">
+          <div class="flex items-center gap-4 min-w-0">
+            <img class="logo-brand logo-io" src="logo-io-extended-lome.jpeg" alt="Google I/O Extended Lomé">
+            <img class="logo-brand logo-bwa" src="logo-build-with-ai.jpeg" alt="Build with AI">
+          </div>
+          <div class="brand-right">GDG Lomé</div>
+        </div>
+        <span class="chip solid blue section-chip">Pour les développeurs</span>
+        <h1 class="h1">Quelle machine pour développer avec l'IA&nbsp;?</h1>
+        <p class="lead">La mémoire compte souvent plus que la marque. Voici un repère simple.</p>
+        <div class="stack-cards stack-cards-3">
+          <div class="card bg-panel">
+            <div class="text-gyellow text-xs font-bold tracking-widest uppercase mb-2">~8 Go de RAM</div>
+            <h3 class="card-title">Petit modèle seulement</h3>
+            <p class="card-text">Ollama marche, mais avec une version légère de Gemma. Utile pour tester — limité pour du gros.</p>
+          </div>
+          <div class="card bg-panel2">
+            <div class="text-gyellow text-xs font-bold tracking-widest uppercase mb-2">~16 Go de RAM</div>
+            <h3 class="card-title">Le sweet spot</h3>
+            <p class="card-text">Confortable pour Gemma / Ollama au quotidien. MacBook Apple Silicon ou PC correct suffisent souvent.</p>
+          </div>
+          <div class="card bg-panel">
+            <div class="text-gyellow text-xs font-bold tracking-widest uppercase mb-2">32 Go et +</div>
+            <h3 class="card-title">Plus de marge</h3>
+            <p class="card-text">Gros modèles locaux, plusieurs outils ouverts. Un GPU dédié aide si le travail est lourd.</p>
+          </div>
+        </div>
+        <p class="callout emph">MacBook Apple récent = très bon en local. PC + GPU dédié = mieux pour le calcul lourd. Le NPU aide surtout le quotidien (Nano), pas l'entraînement.</p>
+      </section>
+
+      <!-- DEV — TRAIN VS RUN -->
+      <section class="deck-slide" data-label="Entraîner ou lancer">
+        <div class="slide-num"><b>16</b> / 21</div>
+        <div class="slide-blob"></div>
+        <div class="slide-topbar slide-topbar--logos">
+          <div class="flex items-center gap-4 min-w-0">
+            <img class="logo-brand logo-io" src="logo-io-extended-lome.jpeg" alt="Google I/O Extended Lomé">
+            <img class="logo-brand logo-bwa" src="logo-build-with-ai.jpeg" alt="Build with AI">
+          </div>
+          <div class="brand-right">GDG Lomé</div>
+        </div>
+        <span class="chip solid red section-chip">Pour les développeurs</span>
+        <h1 class="h1">Entraîner ≠ faire tourner</h1>
+        <p class="lead">Deux jobs différents — deux outils différents. Beaucoup de confusions viennent de là.</p>
+        <div class="stack-cards stack-cards-2">
+          <div class="use-card">
+            <h3 class="use-title">Faire tourner (inférence)</h3>
+            <p class="use-text">Poser des questions, tester une app, brancher une lib. <b class="text-white">Local OK</b> : Ollama + Gemma, Gemini Nano sur Pixel. Pas besoin d'un PC de labo.</p>
+          </div>
+          <div class="use-card">
+            <h3 class="use-title">Entraîner / fine-tuner</h3>
+            <p class="use-text">Apprendre ou adapter un modèle. <b class="text-white">Presque toujours le cloud</b> : Colab, Google AI Studio, Vertex AI. GPU mutualisé, sans acheter de carte chère.</p>
+          </div>
+        </div>
+        <p class="callout cta">Astuce : prototyper en local, entraîner dans le cloud Google — surtout quand le réseau ou le budget matériel est limité.</p>
+      </section>
+
+      <!-- DEV — STACK -->
+      <section class="deck-slide" data-label="Stack locale">
+        <div class="slide-num"><b>17</b> / 21</div>
+        <div class="slide-blob"></div>
+        <div class="slide-topbar slide-topbar--logos">
+          <div class="flex items-center gap-4 min-w-0">
+            <img class="logo-brand logo-io" src="logo-io-extended-lome.jpeg" alt="Google I/O Extended Lomé">
+            <img class="logo-brand logo-bwa" src="logo-build-with-ai.jpeg" alt="Build with AI">
+          </div>
+          <div class="brand-right">GDG Lomé</div>
+        </div>
+        <span class="chip solid green section-chip">Pour les développeurs</span>
+        <h1 class="h1">Stack locale : quoi installer</h1>
+        <p class="lead">Pour tester une lib ou un modèle chez soi, sans tout casser.</p>
+        <div class="stack-cards stack-cards-3">
+          <div class="card bg-panel">
+            <h3 class="card-title">1. Ollama</h3>
+            <p class="card-text">Le plus simple pour lancer Gemma. Une commande, et le modèle parle. Idéal pour démarrer.</p>
+          </div>
+          <div class="card bg-panel2">
+            <h3 class="card-title">2. Python + libs</h3>
+            <p class="card-text">Hugging Face, llama.cpp, ou l'API d'Ollama dans votre code. Pour brancher l'IA dans une vraie app.</p>
+          </div>
+          <div class="card bg-panel">
+            <h3 class="card-title">3. Matériel utile</h3>
+            <p class="card-text">Assez de RAM avant tout. GPU (CUDA) ou Metal sur Mac si dispo. Docker optionnel pour isoler l'environnement.</p>
+          </div>
+        </div>
+        <p class="callout emph">Objectif : voir CPU · GPU · mémoire en vrai — puis décider si le cloud (Colab / Gemini) est plus malin pour la suite.</p>
+      </section>
+<!-- 13 — CHOIX -->
       <section class="deck-slide" data-label="Votre choix">
-        <div class="slide-num"><b>15</b> / 18</div>
+        <div class="slide-num"><b>18</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -766,7 +882,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 14 — RETENIR -->
       <section class="deck-slide" data-label="À retenir">
-        <div class="slide-num"><b>16</b> / 18</div>
+        <div class="slide-num"><b>19</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -788,13 +904,13 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
               <p class="card-text">Gemini (cloud) · Nano (téléphone) · Gemma (chez vous avec Ollama). Souvent un mélange des trois.</p>
             </div>
           </div>
-          <p class="callout emph">La vitesse dépend de la tâche, de la puce, de la mémoire, et d'où ça tourne (local ou cloud).</p>
+          <p class="callout emph">La vitesse dépend de la tâche, de la puce, de la mémoire, et d'où ça tourne. Et : faire tourner ≠ entraîner.</p>
         </div>
       </section>
 
       <!-- 15 — QUESTIONS -->
       <section class="deck-slide" data-label="Questions">
-        <div class="slide-num"><b>17</b> / 18</div>
+        <div class="slide-num"><b>20</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -812,7 +928,7 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
 
       <!-- 16 — MERCI -->
       <section class="deck-slide" data-label="Merci">
-        <div class="slide-num"><b>18</b> / 18</div>
+        <div class="slide-num"><b>21</b> / 21</div>
         <div class="slide-blob"></div>
         <div class="slide-topbar slide-topbar--logos">
           <div class="flex items-center gap-4 min-w-0">
@@ -843,14 +959,22 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
     <button id="prevBtn" class="ctrl-btn" title="Précédent (←)"><svg class="ic"><use href="#i-arrow-l"/></svg></button>
     <div id="sectionLabel" class="shrink-0 min-w-[150px] max-w-[220px] truncate">Bienvenue</div>
     <div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden"><div id="progressFill" class="h-full bg-gyellow w-0 transition-all duration-300"></div></div>
-    <div id="counter" class="shrink-0 tabular-nums min-w-[52px] text-center">1 / 18</div>
+    <div id="counter" class="shrink-0 tabular-nums min-w-[52px] text-center">1 / 21</div>
+    <div class="ctrl-dl" id="dlMenu">
+      <button id="dlBtn" class="ctrl-btn" title="Télécharger" type="button" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-download"/></svg></button>
+      <div class="ctrl-dl-menu" role="menu">
+        <a href="presentation.pdf" download="Google-IO-2026-presentation.pdf" role="menuitem">PDF</a>
+        <a href="presentation.pptx" download="Google-IO-2026-presentation.pptx" role="menuitem">PowerPoint (.pptx)</a>
+        <a href="#" id="printPdfBtn" role="menuitem">Imprimer / PDF navigateur</a>
+      </div>
+    </div>
     <button id="fsBtn" class="ctrl-btn" title="Plein écran (F)"><svg class="ic"><use href="#i-expand"/></svg></button>
     <button id="nextBtn" class="ctrl-btn" title="Suivant (→)"><svg class="ic"><use href="#i-arrow-r"/></svg></button>
   </div>
 </div>
 
 <div id="hint" class="fixed left-1/2 -translate-x-1/2 bottom-[78px] bg-black/80 text-white px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap pointer-events-none z-50 transition-opacity duration-500">
-  Utilisez ← → ou swipez pour naviguer · F pour le plein écran
+  ← → pour naviguer · F plein écran · icône ↓ pour PDF / PowerPoint
 </div>
 
 <script>(function () {
@@ -864,6 +988,28 @@ html,body,#deck,.deck-slide{font-family:"Plus Jakarta Sans",ui-sans-serif,system
   var fsBtn = document.getElementById("fsBtn");
   var hint = document.getElementById("hint");
 
+
+
+  var dlMenu = document.getElementById("dlMenu");
+  var dlBtn = document.getElementById("dlBtn");
+  var printPdfBtn = document.getElementById("printPdfBtn");
+  if (dlBtn && dlMenu) {
+    dlBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = dlMenu.classList.toggle("open");
+      dlBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function () {
+      dlMenu.classList.remove("open");
+      dlBtn.setAttribute("aria-expanded", "false");
+    });
+  }
+  if (printPdfBtn) {
+    printPdfBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.print();
+    });
+  }
 
   var current = 0;
 
